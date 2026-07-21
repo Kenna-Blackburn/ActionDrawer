@@ -1,8 +1,34 @@
 // swift-tools-version: 6.2
-// The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
 
 let package = Package(
-    name: "ActionDrawer"
+    name: "ActionDrawer",
+    platforms: [.macOS(.v26), .iOS(.v26)],
+    products: [
+        .library(
+            name: "RawToolKit",
+            targets: ["RawToolKit"],
+        ),
+        .library(
+            name: "ActionDrawer",
+            targets: ["ActionDrawer"],
+        ),
+    ],
+    targets: [
+        .target(
+            name: "RawToolKit",
+        ),
+        .target(
+            name: "ActionDrawer",
+            dependencies: ["RawToolKit"],
+        ),
+        .executableTarget(
+            name: "Client",
+            dependencies: [
+                "RawToolKit",
+                "ActionDrawer",
+            ]
+        )
+    ],
 )
