@@ -14,10 +14,6 @@ let package = Package(
             name: "ActionDrawer",
             targets: ["ActionDrawer"],
         ),
-        .library(
-            name: "Bridge",
-            targets: ["Bridge"],
-        )
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-protobuf.git", from: "1.27.0"),
@@ -34,15 +30,8 @@ let package = Package(
             name: "ActionDrawer",
             dependencies: [
                 "Helpers",
-            ]
-        ),
-        .target(
-            name: "Bridge",
-            dependencies: [
                 "ToolKit",
-                "ActionDrawer",
-                "Helpers",
-            ],
+            ]
         ),
         
         .target(
@@ -53,7 +42,6 @@ let package = Package(
             dependencies: [
                 "ToolKit",
                 "ActionDrawer",
-                "Bridge",
             ],
         ),
     ],

@@ -8,7 +8,6 @@
 import Foundation
 import ToolKit
 import ActionDrawer
-import Bridge
 
 let tk = try! ToolKit(sqlite: .downloadsDirectory.appending(path: "Tools.sqlite"))
 let ad = try! ActionDrawer(toolKit: tk)
