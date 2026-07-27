@@ -7,28 +7,54 @@ let package = Package(
     platforms: [.macOS(.v26), .iOS(.v26)],
     products: [
         .library(
-            name: "RawToolKit",
-            targets: ["RawToolKit"],
+            name: "ToolKit",
+            targets: ["ToolKit"],
         ),
         .library(
             name: "ActionDrawer",
             targets: ["ActionDrawer"],
         ),
+        .library(
+            name: "Bridge",
+            targets: ["Bridge"],
+        )
+    ],
+    dependencies: [
+        .package(url: "https://github.com/apple/swift-protobuf.git", from: "1.27.0"),
     ],
     targets: [
         .target(
-            name: "RawToolKit",
+            name: "ToolKit",
+            dependencies: [
+                .product(name: "SwiftProtobuf", package: "swift-protobuf"),
+                "Helpers",
+            ],
         ),
         .target(
             name: "ActionDrawer",
-            dependencies: ["RawToolKit"],
+            dependencies: [
+                "Helpers",
+            ]
+        ),
+        .target(
+            name: "Bridge",
+            dependencies: [
+                "ToolKit",
+                "ActionDrawer",
+                "Helpers",
+            ],
+        ),
+        
+        .target(
+            name: "Helpers",
         ),
         .executableTarget(
             name: "Client",
             dependencies: [
-                "RawToolKit",
+                "ToolKit",
                 "ActionDrawer",
-            ]
-        )
+                "Bridge",
+            ],
+        ),
     ],
 )

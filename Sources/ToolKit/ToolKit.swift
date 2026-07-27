@@ -1,5 +1,5 @@
 //
-//  RawToolKit.swift
+//  ToolKit.swift
 //  ActionDrawer
 //
 //  Created by Kenna Blackburn on 7/20/26.
@@ -8,7 +8,7 @@
 import Foundation
 import SQLite3
 
-public struct RawToolKit: Codable {
+public struct ToolKit: Codable {
     public var tools: [ToolRow]
     public var toolOutputTypes: [ToolOutputTypeRow]
     public var systemToolProtocols: [SystemToolProtocolRow]

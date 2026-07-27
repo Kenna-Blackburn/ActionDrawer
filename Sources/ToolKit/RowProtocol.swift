@@ -15,30 +15,30 @@ protocol RowProtocol {
 }
 
 extension RowProtocol {
-    static func string(_ query: OpaquePointer, _ i: Int32) -> String {
-        String(cString: sqlite3_column_text(query, i))
+    static func string(_ q: OpaquePointer, _ i: Int32) -> String {
+        String(cString: sqlite3_column_text(q, i))
     }
     
-    static func int(_ query: OpaquePointer, _ i: Int32) -> Int {
-        Int(sqlite3_column_int(query, i))
+    static func int(_ q: OpaquePointer, _ i: Int32) -> Int {
+        Int(sqlite3_column_int(q, i))
     }
     
-    static func data(_ query: OpaquePointer, _ i: Int32) -> Data {
-        guard let blob = sqlite3_column_blob(query, i) else {
+    static func data(_ q: OpaquePointer, _ i: Int32) -> Data {
+        guard let blob = sqlite3_column_blob(q, i) else {
             return Data()
         }
         
-        return Data(bytes: blob, count: Int(sqlite3_column_bytes(query, Int32(i))))
+        return Data(bytes: blob, count: Int(sqlite3_column_bytes(q, Int32(i))))
     }
     
     static func maybe<T>(
-        _ body: (_ query: OpaquePointer, _ i: Int32) -> T,
-        _ query: OpaquePointer, _ i: Int32,
+        _ body: (_ q: OpaquePointer, _ i: Int32) -> T,
+        _ q: OpaquePointer, _ i: Int32,
     ) -> T? {
-        if sqlite3_column_type(query, i) == SQLITE_NULL {
+        if sqlite3_column_type(q, i) == SQLITE_NULL {
             return nil
         } else {
-            return body(query, i)
+            return body(q, i)
         }
     }
 }

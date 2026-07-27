@@ -6,10 +6,14 @@
 //
 
 import Foundation
-import RawToolKit
+import ToolKit
 import ActionDrawer
+import Bridge
 
-let iURL = URL.downloadsDirectory.appending(path: "Tools.sqlite")
-let oURL = URL.downloadsDirectory.appending(path: "RawToolKit.json")
-let toolKit = try! RawToolKit(sqlite: iURL)
-try! toolKit.data(prettyPrint: true).write(to: oURL)
+let tk = try! ToolKit(sqlite: .downloadsDirectory.appending(path: "Tools.sqlite"))
+let ad = try! ActionDrawer(toolKit: tk)
+
+let enc = JSONEncoder()
+enc.outputFormatting = [.prettyPrinted]
+try enc.encode(tk).write(to: .downloadsDirectory.appending(path: "ToolKit_v0_0_0.json"))
+try enc.encode(ad).write(to: .downloadsDirectory.appending(path: "ActionDrawer_v0_0_0.json"))
